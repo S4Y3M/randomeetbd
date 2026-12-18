@@ -45,6 +45,8 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
 .connection-alert{position:fixed;left:50%;top:18px;z-index:20;width:min( min(92vw,420px), 420px);padding:20px 22px;border:1px solid #6e56a0;border-radius:20px;background:linear-gradient(145deg,#2c2144,#191426);box-shadow:0 18px 70px #0009,0 0 35px #a477ff35;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-18px) scale(.96);transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none}
 .connection-alert.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
 .connection-alert .alert-icon{width:52px;height:52px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;background:#57d6a01c;border:1px solid #57d6a066;color:#57d6a0;font-size:27px}
+.connection-alert.disconnected{border-color:#a85b70;background:linear-gradient(145deg,#422334,#1d1420);box-shadow:0 18px 70px #0009,0 0 35px #ff6b8330}
+.connection-alert.disconnected .alert-icon{background:#ff6b831c;border-color:#ff6b8366;color:#ff879a}
 .connection-alert strong{display:block;font-size:clamp(21px,5vw,27px);font-weight:850;letter-spacing:-.5px;color:#fff}
 .connection-alert span{display:block;margin-top:5px;color:#c8bddc;font-size:13px}
 @media(prefers-reduced-motion:reduce){.connection-alert{transition:none}}
@@ -104,7 +106,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
   </a>
 </section>
 <footer><nav aria-label="Footer links" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px"><a href="/about.html" style="color:#bba0ef;text-decoration:none">About</a><a href="/privacy.html" style="color:#bba0ef;text-decoration:none">Privacy Policy</a><a href="/terms.html" style="color:#bba0ef;text-decoration:none">Terms</a><a href="/safety.html" style="color:#bba0ef;text-decoration:none">Safety</a></nav>© 2027 Randomeetbd. All rights reserved.</footer>
-<div class="connection-alert" id="connectionAlert" role="status" aria-live="assertive"><div class="alert-icon">✓</div><strong>Stranger Connected!</strong><span>You can start chatting now.</span></div>
+<div class="connection-alert" id="connectionAlert" role="status" aria-live="assertive"><div class="alert-icon" id="connectionAlertIcon">✓</div><strong id="connectionAlertTitle">Stranger Connected!</strong><span id="connectionAlertText">You can start chatting now.</span></div>
 <div class="toast" id="toast"></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -156,11 +158,34 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
       });
     } catch (_) {}
   }
-  function showConnectionAlert() {
+  function playDisconnectSound() {
+    if (!audioContext || audioContext.state !== 'running') return;
+    try {
+      const now = audioContext.currentTime;
+      [520, 360].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const start = now + index * 0.16;
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.14, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
+        oscillator.connect(gain); gain.connect(audioContext.destination);
+        oscillator.start(start); oscillator.stop(start + 0.26);
+      });
+    } catch (_) {}
+  }
+  function showConnectionAlert(disconnected = false) {
+    connectionAlert.classList.toggle('disconnected', disconnected);
+    $('connectionAlertIcon').textContent = disconnected ? '×' : '✓';
+    $('connectionAlertTitle').textContent = disconnected ? 'Stranger Disconnected!' : 'Stranger Connected!';
+    $('connectionAlertText').textContent = disconnected ? 'The stranger has left the chat.' : 'You can start chatting now.';
     connectionAlert.classList.add('show');
     clearTimeout(connectionAlertTimer);
     connectionAlertTimer = setTimeout(() => connectionAlert.classList.remove('show'), 3200);
-    playConnectionSound();
+    if (disconnected) playDisconnectSound();
+    else playConnectionSound();
   }
   function system(message) { const el = document.createElement('div'); el.className = 'system'; el.textContent = message; messages.appendChild(el); messages.scrollTop = messages.scrollHeight; }
   function bubble(message, mine) { const el = document.createElement('div'); el.className = 'bubble ' + (mine ? 'mine' : 'them'); el.textContent = message; messages.appendChild(el); messages.scrollTop = messages.scrollHeight; }
@@ -186,7 +211,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     socket.on('waiting', () => { setMatched(false); system('Looking for someone to chat with...'); partnerStatus.textContent = 'Finding a stranger...'; });
     socket.on('matched', () => { setMatched(true); showConnectionAlert(); system('You are now connected. Say hello! 👋'); });
     socket.on('message', data => { if (data && typeof data.text === 'string') bubble(data.text, false); });
-    socket.on('stranger_left', () => { setMatched(false); system('The stranger has left the chat.'); toast('Stranger disconnected'); });
+    socket.on('stranger_left', () => { setMatched(false); showConnectionAlert(true); system('The stranger has left the chat.'); toast('Stranger disconnected'); });
     socket.on('chat_ended', () => { setMatched(false); system('Chat ended.'); });
     socket.on('error_message', data => toast(data && data.message ? data.message : 'Something went wrong.'));
     socket.on('match_skipped', () => {});
