@@ -22,7 +22,6 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
 .notice{max-width:780px;margin:14px auto 0;padding:11px 14px;border:1px solid #493a61;background:#211a31;border-radius:12px;color:#bcb2cf;font-size:11px;line-height:1.55}.features{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:30px auto 0;color:#b2a9c4;font-size:12px}.features span{display:flex;align-items:center;gap:7px}.features b{color:#c5a7ff;font-size:15px}footer{text-align:center;padding:28px 16px;color:#6f687e;font-size:11px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#302641;color:#fff;border:1px solid #574476;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){html,body{width:100%;overflow-x:hidden}body{min-height:var(--app-height,100vh)}header{height:66px;position:relative}.messages{height:clamp(170px,min(390px,calc(var(--app-height, 100vh)*.38)),390px);min-height:170px;}.composer{padding-bottom:max(12px,env(safe-area-inset-bottom))}.brand{font-size:20px}.status{font-size:10px}main{padding:36px 12px 24px}.intro{margin-bottom:23px}.intro p{font-size:13px}.chat-shell{border-radius:18px}.chat-top{padding:0 14px}.messages{height:390px;padding:16px}.composer{padding:12px}.actions{align-items:flex-start;flex-direction:column}.buttons{width:100%}.btn{flex:1}.hint{order:2}.tag{font-size:9px;padding:5px 7px}.bubble{max-width:88%}}
-
 .founder-card{max-width:780px;margin:22px auto 0;padding:22px 18px;text-align:center;border:1px solid #3b3150;background:linear-gradient(145deg,#211a34,#171323);border-radius:18px;box-shadow:0 14px 40px #0003}
 .founder-label{font-size:10px;font-weight:800;letter-spacing:3px;color:#c5a7ff}
 .founder-name{margin:8px 0 14px;font-size:19px;font-weight:800;letter-spacing:-.4px;color:#f8f5ff}
@@ -30,7 +29,6 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
 .facebook-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .facebook-button svg{width:17px;height:17px}
 @media(max-width:600px){.founder-card{margin:18px 12px 0;padding:19px 14px}.founder-name{font-size:17px}}
-
 </style>
 </head>
 <body>
@@ -44,68 +42,41 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     <h1>Meet someone <em>new.</em></h1>
     <p>Random conversations. Real connections. Just text.</p>
   </section>
-
   <section class="chat-shell" aria-label="Random text chat">
     <div class="chat-top">
-      <div class="partner">
-        <div class="avatar">✦</div>
-        <div>Stranger <small id="partnerStatus">Not connected</small></div>
-      </div>
+      <div class="partner"><div class="avatar">✦</div><div>Stranger <small id="partnerStatus">Not connected</small></div></div>
       <div class="tag">100% text chat</div>
     </div>
-    <div class="messages" id="messages" aria-live="polite">
-      <div class="system">Welcome to Randomeetbd. Press “Find a stranger” to start.</div>
-    </div>
+    <div class="messages" id="messages" aria-live="polite"><div class="system">Welcome to Randomeetbd. Press “Find a stranger” to start.</div></div>
     <div class="composer">
       <div class="typing" id="typing"></div>
       <div class="inputrow">
         <input id="messageInput" maxlength="1000" placeholder="Type a message..." autocomplete="off" disabled>
         <button class="send" id="sendBtn" disabled aria-label="Send message" title="Send message"><svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.05-.23L2.8 9.1a1.5 1.5 0 0 0 .12 2.82l7.1 2.1 2.1 7.1a1.5 1.5 0 0 0 2.82.12l7.03-17.85a1 1 0 0 0-.27-1.09ZM12 12l-1.98 1.98" fill="currentColor"/></svg></button>
       </div>
-      <div class="actions">
-        <div class="hint">Stay respectful. Never share passwords or private details.</div>
-        <div class="buttons">
-          <button class="btn" id="endBtn" disabled>End chat</button>
-          <button class="btn next" id="nextBtn">Find a stranger ↗</button>
-        </div>
-      </div>
-      <div class="safety-actions">
-        <button class="btn danger" id="reportBtn" disabled>⚑ Report stranger</button>
-        <button class="btn danger" id="blockBtn" disabled>⊘ Block stranger</button>
-      </div>
-      </div>
+      <div class="actions"><div class="hint">Stay respectful. Never share passwords or private details.</div><div class="buttons"><button class="btn" id="endBtn" disabled>End chat</button><button class="btn next" id="nextBtn">Find a stranger ↗</button></div></div>
+      <div class="safety-actions"><button class="btn danger" id="reportBtn" disabled>⚑ Report stranger</button><button class="btn danger" id="blockBtn" disabled>⊘ Block stranger</button></div>
     </div>
   </section>
   <div class="notice" id="notice">Connecting to Randomeetbd chat server. If the server is offline, chat matching will not work. This site does not ask for your real name.</div>
   <details class="safety-panel">
     <summary>Privacy &amp; Safety — read before chatting</summary>
     <p>Randomeetbd is an anonymous text-chat service. You are paired with strangers; do not assume they are who they claim to be.</p>
-    <ul>
-      <li>Never share passwords, verification codes, home address, financial details, or private photos.</li>
-      <li>Be respectful. End the chat, block, or report anyone who makes you uncomfortable.</li>
-      <li>Messages are relayed live and are not saved as chat history by this server.</li>
-      <li>Reports are recorded in server logs for review; do not include sensitive personal information in a report.</li>
-    </ul>
+    <ul><li>Never share passwords, verification codes, home address, financial details, or private photos.</li><li>Be respectful. End the chat, block, or report anyone who makes you uncomfortable.</li><li>Messages are relayed live and are not saved as chat history by this server.</li><li>Reports are recorded in server logs for review; do not include sensitive personal information in a report.</li></ul>
     <label class="safety-toggle"><input type="checkbox" id="autoReconnectToggle" checked> Automatically reconnect and search again after a connection interruption</label>
     <p><strong>Important:</strong> A disconnected conversation cannot be restored. Automatic reconnect starts a new stranger search. Reports and blocks are currently kept only in server memory/logs and may not survive a restart or redeploy.</p>
   </details>
-  <div class="features">
-    <span><b>✧</b> No video or calls</span>
-    <span><b>◉</b> Anonymous chat</span>
-    <span><b>↗</b> Meet someone new</span>
-  </div>
+  <div class="features"><span><b>✧</b> No video or calls</span><span><b>◉</b> Anonymous chat</span><span><b>↗</b> Meet someone new</span></div>
 </main>
-
-  <section class="founder-card" aria-label="Website founder">
-    <div class="founder-label">FOUNDER &amp; CEO</div>
-    <div class="founder-name">Jubayer Mahmud Sayem</div>
-    <a class="facebook-button" href="https://www.facebook.com/share/1AjjVTd9bh/" target="_blank" rel="noopener noreferrer" aria-label="Visit Jubayer Mahmud Sayem on Facebook">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
-      Facebook
-    </a>
-  </section>
-
-  <footer>© 2026 Randomeetbd. All rights reserved.</footer>
+<section class="founder-card" aria-label="Website developer">
+  <div class="founder-label">DEVELOPED BY</div>
+  <div class="founder-name">Jubayer Mahmud Sayem</div>
+  <a class="facebook-button" href="https://www.facebook.com/share/1AjjVTd9bh/" target="_blank" rel="noopener noreferrer" aria-label="Visit Jubayer Mahmud Sayem on Facebook">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+    Facebook
+  </a>
+</section>
+<footer>© 2026 Randomeetbd. All rights reserved.</footer>
 <div class="toast" id="toast"></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -128,47 +99,20 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     }
     return key;
   })();
-
-  function toast(message) {
-    toastBox.textContent = message;
-    toastBox.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
-  }
-  function system(message) {
-    const el = document.createElement('div');
-    el.className = 'system'; el.textContent = message;
-    messages.appendChild(el); messages.scrollTop = messages.scrollHeight;
-  }
-  function bubble(message, mine) {
-    const el = document.createElement('div');
-    el.className = 'bubble ' + (mine ? 'mine' : 'them');
-    el.textContent = message;
-    messages.appendChild(el); messages.scrollTop = messages.scrollHeight;
-  }
+  function toast(message) { toastBox.textContent = message; toastBox.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600); }
+  function system(message) { const el = document.createElement('div'); el.className = 'system'; el.textContent = message; messages.appendChild(el); messages.scrollTop = messages.scrollHeight; }
+  function bubble(message, mine) { const el = document.createElement('div'); el.className = 'bubble ' + (mine ? 'mine' : 'them'); el.textContent = message; messages.appendChild(el); messages.scrollTop = messages.scrollHeight; }
   function setMatched(value) {
-    matched = value;
-    input.disabled = !value; send.disabled = !value; end.disabled = !value;
+    matched = value; input.disabled = !value; send.disabled = !value; end.disabled = !value;
     reportBtn.disabled = !value; blockBtn.disabled = !value;
-    partnerStatus.textContent = value ? 'Connected with a stranger' : 'Not connected';
-    typing.textContent = '';
-    // Do not auto-focus on match: it unexpectedly opens the mobile keyboard.
+    partnerStatus.textContent = value ? 'Connected with a stranger' : 'Not connected'; typing.textContent = '';
   }
   function connect() {
-    if (typeof io !== 'function') {
-      status.textContent = 'Server not connected';
-      notice.textContent = 'The chat server is not available. Upload the backend files to a Node.js host and open this website from that host.';
-      return;
-    }
+    if (typeof io !== 'function') { status.textContent = 'Server not connected'; notice.textContent = 'The chat server is not available. Upload the backend files to a Node.js host and open this website from that host.'; return; }
     socket = io({ transports: ['websocket', 'polling'], auth: { clientKey }, reconnection: true, reconnectionAttempts: Infinity, reconnectionDelay: 1000, reconnectionDelayMax: 5000 });
     socket.on('connect', () => {
-      connected = true; status.textContent = 'Online';
-      notice.textContent = 'You are connected to Randomeetbd. Press “Find a stranger” to join the anonymous matching queue.';
-      if (shouldAutoFind && autoReconnectToggle.checked) {
-        shouldAutoFind = false;
-        system('Connection restored. Looking for a new stranger…');
-        socket.emit('find');
-      }
+      connected = true; status.textContent = 'Online'; notice.textContent = 'You are connected to Randomeetbd. Press “Find a stranger” to join the anonymous matching queue.';
+      if (shouldAutoFind && autoReconnectToggle.checked) { shouldAutoFind = false; system('Connection restored. Looking for a new stranger…'); socket.emit('find'); }
     });
     socket.on('disconnect', () => {
       const wasActive = matched || partnerStatus.textContent === 'Finding a stranger...';
@@ -177,44 +121,19 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
       system('Connection lost. Trying to reconnect… Your previous chat cannot be restored.');
     });
     socket.on('online_count', count => { onlineCount.textContent = String(Number(count) || 0); });
-    socket.on('waiting', () => {
-      setMatched(false); system('Looking for someone to chat with...');
-      partnerStatus.textContent = 'Finding a stranger...';
-    });
-    socket.on('matched', () => {
-      setMatched(true); system('You are now connected. Say hello! 👋');
-    });
-    socket.on('message', data => {
-      if (data && typeof data.text === 'string') bubble(data.text, false);
-    });
-    socket.on('stranger_left', () => {
-      setMatched(false); system('The stranger has left the chat.');
-      toast('Stranger disconnected');
-    });
-    socket.on('chat_ended', () => {
-      setMatched(false); system('Chat ended.');
-    });
+    socket.on('waiting', () => { setMatched(false); system('Looking for someone to chat with...'); partnerStatus.textContent = 'Finding a stranger...'; });
+    socket.on('matched', () => { setMatched(true); system('You are now connected. Say hello! 👋'); });
+    socket.on('message', data => { if (data && typeof data.text === 'string') bubble(data.text, false); });
+    socket.on('stranger_left', () => { setMatched(false); system('The stranger has left the chat.'); toast('Stranger disconnected'); });
+    socket.on('chat_ended', () => { setMatched(false); system('Chat ended.'); });
     socket.on('error_message', data => toast(data && data.message ? data.message : 'Something went wrong.'));
     socket.on('match_skipped', () => {});
     socket.on('block_result', data => toast(data && data.message ? data.message : 'Block request completed.'));
     socket.on('report_result', data => toast(data && data.message ? data.message : 'Report request completed.'));
-    socket.on('partner_typing', data => {
-      typing.textContent = data && data.typing ? 'Stranger is typing…' : '';
-    });
+    socket.on('partner_typing', data => { typing.textContent = data && data.typing ? 'Stranger is typing…' : ''; });
   }
-  function findStranger() {
-    if (!socket || !connected) { toast('Chat server is not connected yet.'); return; }
-    if (matched) socket.emit('next');
-    else socket.emit('find');
-    messages.innerHTML = '';
-    typing.textContent = '';
-  }
-  function endChat() {
-    if (!socket || !matched) return;
-    socket.emit('end');
-    setMatched(false);
-    system('You ended this chat.');
-  }
+  function findStranger() { if (!socket || !connected) { toast('Chat server is not connected yet.'); return; } if (matched) socket.emit('next'); else socket.emit('find'); messages.innerHTML = ''; typing.textContent = ''; }
+  function endChat() { if (!socket || !matched) return; socket.emit('end'); setMatched(false); system('You ended this chat.'); }
   function reportStranger() {
     if (!socket || !matched) return;
     const reason = prompt('Why are you reporting this stranger?\n1. Harassment or abuse\n2. Spam or advertising\n3. Inappropriate content\n4. Threats or safety concern\n5. Other', '1');
@@ -222,48 +141,17 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     const reasons = { '1': 'Harassment or abuse', '2': 'Spam or advertising', '3': 'Inappropriate content', '4': 'Threats or safety concern', '5': 'Other' };
     socket.emit('report_stranger', { reason: reasons[reason.trim()] || 'Other' });
   }
-  function blockStranger() {
-    if (!socket || !matched) return;
-    if (!confirm('Block this stranger? You will not be matched with this same session again while the server is running.')) return;
-    socket.emit('block_stranger');
-    setMatched(false);
-    system('You blocked this stranger.');
-  }
-  function sendMessage() {
-    const text = input.value.trim();
-    if (!text || !matched || !socket) return;
-    socket.emit('message', { text });
-    bubble(text, true); input.value = '';
-    socket.emit('typing', false);
-  }
-  next.addEventListener('click', findStranger);
-  end.addEventListener('click', endChat);
-  reportBtn.addEventListener('click', reportStranger);
-  blockBtn.addEventListener('click', blockStranger);
-  autoReconnectToggle.addEventListener('change', () => {
-    localStorage.setItem('randomeetbd_auto_reconnect', String(autoReconnectToggle.checked));
-    toast(autoReconnectToggle.checked ? 'Auto reconnect enabled' : 'Auto reconnect disabled');
-  });
+  function blockStranger() { if (!socket || !matched) return; if (!confirm('Block this stranger? You will not be matched with this same session again while the server is running.')) return; socket.emit('block_stranger'); setMatched(false); system('You blocked this stranger.'); }
+  function sendMessage() { const text = input.value.trim(); if (!text || !matched || !socket) return; socket.emit('message', { text }); bubble(text, true); input.value = ''; socket.emit('typing', false); }
+  next.addEventListener('click', findStranger); end.addEventListener('click', endChat);
+  reportBtn.addEventListener('click', reportStranger); blockBtn.addEventListener('click', blockStranger);
+  autoReconnectToggle.addEventListener('change', () => { localStorage.setItem('randomeetbd_auto_reconnect', String(autoReconnectToggle.checked)); toast(autoReconnectToggle.checked ? 'Auto reconnect enabled' : 'Auto reconnect disabled'); });
   send.addEventListener('click', sendMessage);
-  input.addEventListener('keydown', event => {
-    if (event.key === 'Enter') { event.preventDefault(); sendMessage(); }
-  });
-  input.addEventListener('input', () => {
-    if (!socket || !matched) return;
-    socket.emit('typing', true);
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(() => socket.emit('typing', false), 900);
-  });
-  function updateAppHeight() {
-    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    document.documentElement.style.setProperty('--app-height', viewportHeight + 'px');
-  }
-  updateAppHeight();
-  window.addEventListener('resize', updateAppHeight, { passive: true });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', updateAppHeight, { passive: true });
-    window.visualViewport.addEventListener('scroll', updateAppHeight, { passive: true });
-  }
+  input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); sendMessage(); } });
+  input.addEventListener('input', () => { if (!socket || !matched) return; socket.emit('typing', true); clearTimeout(typingTimer); typingTimer = setTimeout(() => socket.emit('typing', false), 900); });
+  function updateAppHeight() { const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight; document.documentElement.style.setProperty('--app-height', viewportHeight + 'px'); }
+  updateAppHeight(); window.addEventListener('resize', updateAppHeight, { passive: true });
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', updateAppHeight, { passive: true }); window.visualViewport.addEventListener('scroll', updateAppHeight, { passive: true }); }
   connect();
 })();
 </script>
