@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1b">
+<title>Randomeetbd — Meet someone new</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100d1b;--panel:#191528;--panel2:#211c32;--line:#302944;--text:#f8f5ff;--muted:#aaa2bd;--purple:#9b6cff;--pink:#ed68c7;--green:#57d6a0;--danger:#ff6b83}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38215e 0,transparent 45%),var(--bg);color:var(--text);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);backdrop-filter:blur(16px)}
+.brand{font-weight:850;font-size:23px;letter-spacing:-1px}.brand span{color:#b68cff}.head-right{display:flex;align-items:center;gap:16px}.status{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #57d6a088}
+main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:center;margin-bottom:30px}.eyebrow{color:#c5a7ff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.intro h1{font-size:clamp(34px,6vw,56px);letter-spacing:-2px;margin:12px 0 10px}.intro h1 em{font-style:normal;background:linear-gradient(90deg,#b38aff,#f08ad8);background-clip:text;color:transparent}.intro p{color:var(--muted);margin:0;font-size:15px}
+.chat-shell{max-width:780px;margin:auto;background:linear-gradient(160deg,#211a34,#171323);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 25px 90px #0006}
+.chat-top{min-height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.partner{display:flex;align-items:center;gap:11px;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9d6cff,#e66bc7);font-size:17px;flex-shrink:0}.partner small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}.tag{font-size:11px;color:#c8b7ed;border:1px solid #574476;padding:6px 10px;border-radius:30px;white-space:nowrap}
+.messages{height:390px;padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:13px;background:linear-gradient(#171323aa,#171323aa),radial-gradient(ellipse at 50% 0,#35254d,transparent 70%)}
+.system{text-align:center;color:#9289a6;font-size:12px;margin:5px 0 8px}.bubble{max-width:min(78%,520px);padding:12px 15px;border-radius:17px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}.them{align-self:flex-start;background:#2b2540;border:1px solid #3a3152;border-bottom-left-radius:5px}.mine{align-self:flex-end;background:linear-gradient(135deg,#8657df,#a65ed2);border-bottom-right-radius:5px}.time{font-size:10px;opacity:.65;margin-top:5px;text-align:right}.typing{font-size:11px;color:#a99fba;min-height:15px;padding-left:4px}
+.composer{padding:16px 18px 18px;border-top:1px solid var(--line)}.inputrow{display:flex;gap:10px;background:#100d1b;border:1px solid #39304d;border-radius:15px;padding:7px}.inputrow:focus-within{border-color:#9b6cff;box-shadow:0 0 0 3px #9b6cff20}.inputrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:0 9px;font-size:14px}.inputrow input::placeholder{color:#827992}.send{border:0;background:linear-gradient(135deg,#9a6af0,#d36acb);color:white;border-radius:11px;padding:0 18px;font-weight:750}.send:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}.hint{font-size:11px;color:#89819d}.buttons{display:flex;gap:9px}.btn{border:1px solid #514563;background:#2a2439;color:#eee8fb;padding:10px 16px;border-radius:11px;font-weight:700}.btn:hover:not(:disabled){filter:brightness(1.15)}.btn.next{background:#f4efff;color:#28183e;border:0}.btn:disabled{opacity:.4;cursor:not-allowed}
+.notice{max-width:780px;margin:14px auto 0;padding:11px 14px;border:1px solid #493a61;background:#211a31;border-radius:12px;color:#bcb2cf;font-size:11px;line-height:1.55}.features{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:30px auto 0;color:#b2a9c4;font-size:12px}.features span{display:flex;align-items:center;gap:7px}.features b{color:#c5a7ff;font-size:15px}footer{text-align:center;padding:28px 16px;color:#6f687e;font-size:11px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#302641;color:#fff;border:1px solid #574476;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){header{height:66px}.brand{font-size:20px}.status{font-size:10px}main{padding:36px 12px 24px}.intro{margin-bottom:23px}.intro p{font-size:13px}.chat-shell{border-radius:18px}.chat-top{padding:0 14px}.messages{height:390px;padding:16px}.composer{padding:12px}.actions{align-items:flex-start;flex-direction:column}.buttons{width:100%}.btn{flex:1}.hint{order:2}.tag{font-size:9px;padding:5px 7px}.bubble{max-width:88%}}
+
+.founder-card{max-width:780px;margin:22px auto 0;padding:22px 18px;text-align:center;border:1px solid #3b3150;background:linear-gradient(145deg,#211a34,#171323);border-radius:18px;box-shadow:0 14px 40px #0003}
+.founder-label{font-size:10px;font-weight:800;letter-spacing:3px;color:#c5a7ff}
+.founder-name{margin:8px 0 14px;font-size:19px;font-weight:800;letter-spacing:-.4px;color:#f8f5ff}
+.facebook-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 19px;border-radius:11px;background:#1877f2;color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:filter .2s,transform .2s}
+.facebook-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.facebook-button svg{width:17px;height:17px}
+@media(max-width:600px){.founder-card{margin:18px 12px 0;padding:19px 14px}.founder-name{font-size:17px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Randomeet<span>bd</span></div>
+  <div class="head-right"><div class="status"><i class="dot"></i><span id="connectionStatus">Connecting...</span></div></div>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow">A little hello can go a long way</div>
+    <h1>Meet someone <em>new.</em></h1>
+    <p>Random conversations. Real connections. Just text.</p>
+  </section>
+
+  <section class="chat-shell" aria-label="Random text chat">
+    <div class="chat-top">
+      <div class="partner">
+        <div class="avatar">✦</div>
+        <div>Stranger <small id="partnerStatus">Not connected</small></div>
+      </div>
+      <div class="tag">100% text chat</div>
+    </div>
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="system">Welcome to Randomeetbd. Press “Find a stranger” to start.</div>
+    </div>
+    <div class="composer">
+      <div class="typing" id="typing"></div>
+      <div class="inputrow">
+        <input id="messageInput" maxlength="1000" placeholder="Type a message..." autocomplete="off" disabled>
+        <button class="send" id="sendBtn" disabled>Send</button>
+      </div>
+      <div class="actions">
+        <div class="hint">Stay respectful. Never share passwords or private details.</div>
+        <div class="buttons">
+          <button class="btn" id="endBtn" disabled>End chat</button>
+          <button class="btn next" id="nextBtn">Find a stranger ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="notice" id="notice">Connecting to Randomeetbd chat server. If the server is offline, chat matching will not work. This site does not ask for your real name.</div>
+  <div class="features">
+    <span><b>✧</b> No video or calls</span>
+    <span><b>◉</b> Anonymous chat</span>
+    <span><b>↗</b> Meet someone new</span>
+  </div>
+</main>
+
+  <section class="founder-card" aria-label="Website founder">
+    <div class="founder-label">FOUNDER &amp; CEO</div>
+    <div class="founder-name">Jubayer Mahmud Sayem</div>
+    <a class="facebook-button" href="https://www.facebook.com/share/1AjjVTd9bh/" target="_blank" rel="noopener noreferrer" aria-label="Visit Jubayer Mahmud Sayem on Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+      Facebook
+    </a>
+  </section>
+
+  <footer>© 2026 Randomeetbd. All rights reserved.</footer>
+<div class="toast" id="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const messages = $('messages'), input = $('messageInput'), send = $('sendBtn');
+  const next = $('nextBtn'), end = $('endBtn'), status = $('connectionStatus');
+  const partnerStatus = $('partnerStatus'), typing = $('typing'), notice = $('notice');
+  const toastBox = $('toast');
+  let socket = null, connected = false, matched = false, typingTimer = null, toastTimer = null;
+
+  function toast(message) {
+    toastBox.textContent = message;
+    toastBox.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
+  }
+  function system(message) {
+    const el = document.createElement('div');
+    el.className = 'system'; el.textContent = message;
+    messages.appendChild(el); messages.scrollTop = messages.scrollHeight;
+  }
+  function bubble(message, mine) {
+    const el = document.createElement('div');
+    el.className = 'bubble ' + (mine ? 'mine' : 'them');
+    el.textContent = message;
+    messages.appendChild(el); messages.scrollTop = messages.scrollHeight;
+  }
+  function setMatched(value) {
+    matched = value;
+    input.disabled = !value; send.disabled = !value; end.disabled = !value;
+    partnerStatus.textContent = value ? 'Connected with a stranger' : 'Not connected';
+    typing.textContent = '';
+    if (value) input.focus();
+  }
+  function connect() {
+    if (typeof io !== 'function') {
+      status.textContent = 'Server not connected';
+      notice.textContent = 'The chat server is not available. Upload the backend files to a Node.js host and open this website from that host.';
+      return;
+    }
+    socket = io({ transports: ['websocket', 'polling'] });
+    socket.on('connect', () => {
+      connected = true; status.textContent = 'Online';
+      notice.textContent = 'You are connected to Randomeetbd. Press “Find a stranger” to join the anonymous matching queue.';
+    });
+    socket.on('disconnect', () => {
+      connected = false; setMatched(false); status.textContent = 'Reconnecting...';
+      system('Connection lost. Trying to reconnect...');
+    });
+    socket.on('waiting', () => {
+      setMatched(false); system('Looking for someone to chat with...');
+      partnerStatus.textContent = 'Finding a stranger...';
+    });
+    socket.on('matched', () => {
+      setMatched(true); system('You are now connected. Say hello! 👋');
+    });
+    socket.on('message', data => {
+      if (data && typeof data.text === 'string') bubble(data.text, false);
+    });
+    socket.on('stranger_left', () => {
+      setMatched(false); system('The stranger has left the chat.');
+      toast('Stranger disconnected');
+    });
+    socket.on('chat_ended', () => {
+      setMatched(false); system('Chat ended.');
+    });
+    socket.on('error_message', data => toast(data && data.message ? data.message : 'Something went wrong.'));
+    socket.on('partner_typing', data => {
+      typing.textContent = data && data.typing ? 'Stranger is typing…' : '';
+    });
+  }
+  function findStranger() {
+    if (!socket || !connected) { toast('Chat server is not connected yet.'); return; }
+    if (matched) socket.emit('next');
+    else socket.emit('find');
+    messages.innerHTML = '';
+    typing.textContent = '';
+  }
+  function endChat() {
+    if (!socket || !matched) return;
+    socket.emit('end');
+    setMatched(false);
+    system('You ended this chat.');
+  }
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text || !matched || !socket) return;
+    socket.emit('message', { text });
+    bubble(text, true); input.value = '';
+    socket.emit('typing', false);
+  }
+  next.addEventListener('click', findStranger);
+  end.addEventListener('click', endChat);
+  send.addEventListener('click', sendMessage);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') { event.preventDefault(); sendMessage(); }
+  });
+  input.addEventListener('input', () => {
+    if (!socket || !matched) return;
+    socket.emit('typing', true);
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => socket.emit('typing', false), 900);
+  });
+  connect();
+})();
+</script>
+</body>
+</html>
