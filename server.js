@@ -21,7 +21,17 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_req, res) => res.json({ ok: true, service: "Randomeetbd" }));
 function pairKey(a, b) { return [a, b].sort().join(":"); }
 function isBlocked(a, b) { return !!a && !!b && blockedPairs.has(pairKey(a, b)); }
-function emitOnlineCount() { io.emit("online_count", io.sockets.sockets.size); }
+function getOnlineCount() {
+  // Count unique browser visitors, not duplicate Socket.IO connections/tabs.
+  const visitors = new Set();
+  for (const socket of io.sockets.sockets.values()) {
+    visitors.add(socket.data.clientKey || socket.id);
+  }
+  return visitors.size;
+}
+function emitOnlineCount() {
+  io.emit("online_count", getOnlineCount());
+}
 function removeFromQueue(id) {
   const index = waiting.indexOf(id);
   if (index !== -1) waiting.splice(index, 1);
