@@ -33,7 +33,7 @@
 :root{--bg:#100d1b;--panel:#191528;--panel2:#211c32;--line:#302944;--text:#f8f5ff;--muted:#aaa2bd;--purple:#9b6cff;--pink:#ed68c7;--green:#57d6a0;--danger:#ff6b83}
 *{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38215e 0,transparent 45%),var(--bg);color:var(--text);font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 button,input{font:inherit}button{cursor:pointer}header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);backdrop-filter:blur(16px)}
-.brand{font-weight:850;font-size:23px;letter-spacing:-1px}.brand span{color:#b68cff}.head-right{display:flex;align-items:center;gap:16px}.online-count{font-size:11px;color:#c7b8e4;border:1px solid #493a61;background:#211a31;padding:7px 10px;border-radius:30px;white-space:nowrap}.status{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #57d6a088}
+.brand{font-weight:850;font-size:23px;letter-spacing:-1px}.brand span{color:#b68cff}.head-right{display:flex;align-items:center;gap:16px}.online-count{font-size:11px;color:#c7b8e4;border:1px solid #493a61;background:#211a31;padding:7px 10px;border-radius:30px;white-space:nowrap}.chat-top-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.status{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #57d6a088}
 main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:center;margin-bottom:30px}.eyebrow{color:#c5a7ff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}.intro h1{font-size:clamp(34px,6vw,56px);letter-spacing:-2px;margin:12px 0 10px}.intro h1 em{font-style:normal;display:inline-block;background:linear-gradient(90deg,#b38aff,#f08ad8);background-clip:text;-webkit-background-clip:text;color:#d8baff;-webkit-text-fill-color:transparent}.intro p{color:var(--muted);margin:0;font-size:15px}
 .chat-shell{max-width:780px;margin:auto;background:linear-gradient(160deg,#211a34,#171323);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 25px 90px #0006}
 .chat-top{min-height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.partner{display:flex;align-items:center;gap:11px;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9d6cff,#e66bc7);font-size:17px;flex-shrink:0}.partner small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}.tag{font-size:11px;color:#c8b7ed;border:1px solid #574476;padding:6px 10px;border-radius:30px;white-space:nowrap}
@@ -55,7 +55,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
 <body>
 <header>
   <div class="brand">Randomeet<span>bd</span></div>
-  <div class="head-right"><div class="online-count">● <span id="onlineCount">0</span> online</div><div class="status"><i class="dot"></i><span id="connectionStatus">Connecting...</span></div></div>
+  <div class="head-right"><div class="status"><i class="dot"></i><span id="connectionStatus">Connecting...</span></div></div>
 </header>
 <main>
   <section class="intro">
@@ -66,7 +66,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
   <section class="chat-shell" aria-label="Random text chat">
     <div class="chat-top">
       <div class="partner"><div class="avatar">✦</div><div>Stranger <small id="partnerStatus">Not connected</small></div></div>
-      <div class="tag">100% text chat</div>
+      <div class="chat-top-right"><div class="online-count">● <span id="onlineCount">0</span> online</div><div class="tag">100% free text</div></div>
     </div>
     <div class="messages" id="messages" aria-live="polite"><div class="system">Welcome to Randomeetbd. Press “Find a stranger” to start.</div></div>
     <div class="composer">
