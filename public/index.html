@@ -42,6 +42,12 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
 .composer{padding:16px 18px 18px;border-top:1px solid var(--line)}.inputrow{display:flex;gap:10px;background:#100d1b;border:1px solid #39304d;border-radius:15px;padding:7px}.inputrow:focus-within{border-color:#9b6cff;box-shadow:0 0 0 3px #9b6cff20}.inputrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:0 9px;font-size:14px}.inputrow input::placeholder{color:#827992}.send{border:0;background:linear-gradient(135deg,#9a6af0,#d36acb);color:white;border-radius:11px;padding:0 18px;font-weight:750}.send:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}.hint{font-size:11px;color:#89819d}.buttons{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #514563;background:#2a2439;color:#eee8fb;padding:10px 16px;border-radius:11px;font-weight:700}.btn:hover:not(:disabled){filter:brightness(1.15)}.btn.next{background:#f4efff;color:#28183e;border:0}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.danger{border-color:#744052;color:#ffb6c3;background:#35202d}.safety-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.safety-actions .btn{font-size:11px;padding:8px 11px}.safety-panel{max-width:780px;margin:14px auto 0;padding:16px 18px;border:1px solid #493a61;background:#211a31;border-radius:14px;color:#c5bdd3;font-size:12px;line-height:1.65}.safety-panel summary{cursor:pointer;color:#e9ddff;font-weight:800}.safety-panel p{margin:10px 0}.safety-toggle{display:flex;align-items:center;gap:9px;margin-top:10px;color:#e5dcf5}.safety-toggle input{accent-color:#a477ff;width:16px;height:16px}.safety-panel ul{padding-left:19px;margin:8px 0}.send{width:62px;min-width:62px;height:50px;padding:0;display:grid;place-items:center;border-radius:13px;font-size:0;box-shadow:0 5px 18px #a46aff66;transition:transform .18s,box-shadow .18s,filter .18s}.send-icon{display:block;width:31px;height:31px;fill:currentColor;stroke:none;filter:drop-shadow(0 1px 2px #ffffff55)}.send:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 27px #c06bff99;filter:brightness(1.1)}.send:active:not(:disabled){transform:scale(.95)}
 .notice{max-width:780px;margin:14px auto 0;padding:11px 14px;border:1px solid #493a61;background:#211a31;border-radius:12px;color:#bcb2cf;font-size:11px;line-height:1.55}.features{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:30px auto 0;color:#b2a9c4;font-size:12px}.features span{display:flex;align-items:center;gap:7px}.features b{color:#c5a7ff;font-size:15px}footer{text-align:center;padding:28px 16px;color:#6f687e;font-size:11px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#302641;color:#fff;border:1px solid #574476;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+.connection-alert{position:fixed;left:50%;top:18px;z-index:20;width:min( min(92vw,420px), 420px);padding:20px 22px;border:1px solid #6e56a0;border-radius:20px;background:linear-gradient(145deg,#2c2144,#191426);box-shadow:0 18px 70px #0009,0 0 35px #a477ff35;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-18px) scale(.96);transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none}
+.connection-alert.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.connection-alert .alert-icon{width:52px;height:52px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;background:#57d6a01c;border:1px solid #57d6a066;color:#57d6a0;font-size:27px}
+.connection-alert strong{display:block;font-size:clamp(21px,5vw,27px);font-weight:850;letter-spacing:-.5px;color:#fff}
+.connection-alert span{display:block;margin-top:5px;color:#c8bddc;font-size:13px}
+@media(prefers-reduced-motion:reduce){.connection-alert{transition:none}}
 @media(max-width:600px){html,body{width:100%;overflow-x:hidden}body{min-height:var(--app-height,100vh)}header{height:66px;position:relative}.messages{height:clamp(170px,min(390px,calc(var(--app-height, 100vh)*.38)),390px);min-height:170px;}.composer{padding-bottom:max(12px,env(safe-area-inset-bottom))}.brand{font-size:20px}.status{font-size:10px}main{padding:36px 12px 24px}.intro{margin-bottom:23px}.intro p{font-size:13px}.chat-shell{border-radius:18px}.chat-top{padding:0 14px}.messages{height:390px;padding:16px}.composer{padding:12px}.actions{align-items:flex-start;flex-direction:column}.buttons{width:100%}.btn{flex:1}.hint{order:2}.tag{font-size:9px;padding:5px 7px}.bubble{max-width:88%}}
 .founder-card{max-width:780px;margin:22px auto 0;padding:22px 18px;text-align:center;border:1px solid #3b3150;background:linear-gradient(145deg,#211a34,#171323);border-radius:18px;box-shadow:0 14px 40px #0003}
 .founder-label{font-size:10px;font-weight:800;letter-spacing:3px;color:#c5a7ff}
@@ -98,6 +104,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
   </a>
 </section>
 <footer><nav aria-label="Footer links" style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px"><a href="/about.html" style="color:#bba0ef;text-decoration:none">About</a><a href="/privacy.html" style="color:#bba0ef;text-decoration:none">Privacy Policy</a><a href="/terms.html" style="color:#bba0ef;text-decoration:none">Terms</a><a href="/safety.html" style="color:#bba0ef;text-decoration:none">Safety</a></nav>© 2027 Randomeetbd. All rights reserved.</footer>
+<div class="connection-alert" id="connectionAlert" role="status" aria-live="assertive"><div class="alert-icon">✓</div><strong>Stranger Connected!</strong><span>You can start chatting now.</span></div>
 <div class="toast" id="toast"></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -107,6 +114,8 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
   const next = $('nextBtn'), end = $('endBtn'), status = $('connectionStatus');
   const partnerStatus = $('partnerStatus'), typing = $('typing'), notice = $('notice');
   const toastBox = $('toast'), reportBtn = $('reportBtn'), blockBtn = $('blockBtn');
+  const connectionAlert = $('connectionAlert');
+  let audioContext = null, connectionAlertTimer = null;
   const onlineCount = $('onlineCount'), autoReconnectToggle = $('autoReconnectToggle');
   const savedAutoReconnect = localStorage.getItem('randomeetbd_auto_reconnect');
   if (savedAutoReconnect !== null) autoReconnectToggle.checked = savedAutoReconnect === 'true';
@@ -121,6 +130,38 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     return key;
   })();
   function toast(message) { toastBox.textContent = message; toastBox.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600); }
+  function prepareConnectionSound() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      if (!audioContext) audioContext = new AudioCtx();
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    } catch (_) {}
+  }
+  function playConnectionSound() {
+    if (!audioContext || audioContext.state !== 'running') return;
+    try {
+      const now = audioContext.currentTime;
+      [660, 880].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const start = now + index * 0.13;
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.16, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+        oscillator.connect(gain); gain.connect(audioContext.destination);
+        oscillator.start(start); oscillator.stop(start + 0.24);
+      });
+    } catch (_) {}
+  }
+  function showConnectionAlert() {
+    connectionAlert.classList.add('show');
+    clearTimeout(connectionAlertTimer);
+    connectionAlertTimer = setTimeout(() => connectionAlert.classList.remove('show'), 3200);
+    playConnectionSound();
+  }
   function system(message) { const el = document.createElement('div'); el.className = 'system'; el.textContent = message; messages.appendChild(el); messages.scrollTop = messages.scrollHeight; }
   function bubble(message, mine) { const el = document.createElement('div'); el.className = 'bubble ' + (mine ? 'mine' : 'them'); el.textContent = message; messages.appendChild(el); messages.scrollTop = messages.scrollHeight; }
   function setMatched(value) {
@@ -143,7 +184,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     });
     socket.on('online_count', count => { onlineCount.textContent = String(Number(count) || 0); });
     socket.on('waiting', () => { setMatched(false); system('Looking for someone to chat with...'); partnerStatus.textContent = 'Finding a stranger...'; });
-    socket.on('matched', () => { setMatched(true); system('You are now connected. Say hello! 👋'); });
+    socket.on('matched', () => { setMatched(true); showConnectionAlert(); system('You are now connected. Say hello! 👋'); });
     socket.on('message', data => { if (data && typeof data.text === 'string') bubble(data.text, false); });
     socket.on('stranger_left', () => { setMatched(false); system('The stranger has left the chat.'); toast('Stranger disconnected'); });
     socket.on('chat_ended', () => { setMatched(false); system('Chat ended.'); });
@@ -153,7 +194,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 20px 36px}.intro{text-align:cen
     socket.on('report_result', data => toast(data && data.message ? data.message : 'Report request completed.'));
     socket.on('partner_typing', data => { typing.textContent = data && data.typing ? 'Stranger is typing…' : ''; });
   }
-  function findStranger() { if (!socket || !connected) { toast('Chat server is not connected yet.'); return; } if (matched) socket.emit('next'); else socket.emit('find'); messages.innerHTML = ''; typing.textContent = ''; }
+  function findStranger() { prepareConnectionSound(); if (!socket || !connected) { toast('Chat server is not connected yet.'); return; } if (matched) socket.emit('next'); else socket.emit('find'); messages.innerHTML = ''; typing.textContent = ''; }
   function endChat() { if (!socket || !matched) return; socket.emit('end'); setMatched(false); system('You ended this chat.'); }
   function reportStranger() {
     if (!socket || !matched) return;
